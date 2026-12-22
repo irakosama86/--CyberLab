@@ -1,0 +1,7 @@
+{
+    "keys/public.pem": "0e82c9651ac064b0ab5e3e2ad42d7e55344d6a86395fc7c04ab2ec870579a75c",
+    "tests/license.json": "a7104077c1479ae92b38ca38e084b84dfae5621e54f76fcf7ea368e315be95b8",
+    "tests/license.sig": "232530374753b0614988c51c558994b40ae58a4bef370222ed3f6dfae1e20f54",
+    "src/security_suite.py": "14a118ad583f00f1b2b9970735f40f0281af0aa70fd0042ca6160359fcfb7186",
+    "src/event_logger.py": "7d1bedb3d9430f6240e3e39dd01d38cb62ad2f65d50bc6064d73ae6355b1806e"
+}

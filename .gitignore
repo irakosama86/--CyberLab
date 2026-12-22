@@ -1,0 +1,12 @@
+# Private keys and secrets
+keys/private.pem
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/

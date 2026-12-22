@@ -1,0 +1,49 @@
+
+========================================
+       CYBERLAB UNIFIED SECURITY REPORT
+========================================
+
+Generated : 2026-12-22T02:55:48+09:00
+
+[1] SECURITY TEST SUITE
+-----------------------
+Total  : 3
+Passed : 3
+Failed : 0
+Status : PASSED
+
+[2] HASH INTEGRITY CHECK
+------------------------
+Status : PASSED
+
+
+====================================
+     CYBERLAB HASH INTEGRITY CHECK
+====================================
+
+[SIGNATURE OK] Baseline signature verified.
+[INTEGRITY OK] keys/public.pem
+[INTEGRITY OK] tests/license.json
+[INTEGRITY OK] tests/license.sig
+[INTEGRITY OK] src/security_suite.py
+[INTEGRITY OK] src/event_logger.py
+
+====================================
+INTEGRITY SUMMARY
+====================================
+Files Checked : 5
+Passed        : 5
+Failed        : 0
+FINAL STATUS  : INTEGRITY VERIFIED
+
+
+[3] SECURITY EVENT SUMMARY
+--------------------------
+Total   : 42
+Success : 41
+Failed  : 0
+Info    : 1
+
+========================================
+FINAL SECURITY ASSESSMENT: PASSED
+========================================
