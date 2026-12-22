@@ -60,3 +60,6 @@
 [2026-12-23T07:26:46.282361+09:00] [SUCCESS] Advanced Test - Modified Owner
 [2026-12-23T07:26:46.282620+09:00] [SUCCESS] Advanced Test - Expired License
 [2026-12-23T07:29:58.810187+09:00] [SUCCESS] Expiry Security Test
+[2026-12-23T07:38:43.991009+09:00] [SUCCESS] Original License security test
+[2026-12-23T07:38:44.013229+09:00] [SUCCESS] Tampering Detection security test
+[2026-12-23T07:38:44.028985+09:00] [SUCCESS] Expired License Rejection security test
