@@ -3,7 +3,7 @@
        CYBERLAB UNIFIED SECURITY REPORT
 ========================================
 
-Generated : 2026-12-23T07:38:44+09:00
+Generated : 2026-12-26T04:45:36+09:00
 
 [1] SECURITY TEST SUITE
 -----------------------
@@ -39,10 +39,10 @@ FINAL STATUS  : INTEGRITY VERIFIED
 
 [3] SECURITY EVENT SUMMARY
 --------------------------
-Total   : 65
-Success : 64
+Total   : 94
+Success : 90
 Failed  : 0
-Info    : 1
+Info    : 4
 
 ========================================
 FINAL SECURITY ASSESSMENT: PASSED
