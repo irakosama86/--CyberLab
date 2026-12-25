@@ -7,7 +7,12 @@ BASELINE_FILE = BASE / "reports/hash_baseline.json"
 SIGNATURE_FILE = BASE / "reports/hash_baseline.sig"
 PUBLIC_KEY_FILE = BASE / "keys/public.pem"
 
+
 def verify_baseline_signature():
+    if not BASELINE_FILE.is_file():
+        print("[ERROR] Baseline file not found.")
+        return False
+
     if not SIGNATURE_FILE.is_file():
         print("[ERROR] Baseline signature not found.")
         return False
@@ -16,16 +21,30 @@ def verify_baseline_signature():
         print("[ERROR] Public key not found.")
         return False
 
-    result = subprocess.run(
-        [
-            "openssl", "dgst", "-sha256",
-            "-verify", str(PUBLIC_KEY_FILE),
-            "-signature", str(SIGNATURE_FILE),
-            str(BASELINE_FILE)
-        ],
-        capture_output=True,
-        text=True
-    )
+    try:
+        result = subprocess.run(
+            [
+                "openssl", "dgst", "-sha256",
+                "-verify", str(PUBLIC_KEY_FILE),
+                "-signature", str(SIGNATURE_FILE),
+                str(BASELINE_FILE)
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10
+        )
+
+    except FileNotFoundError:
+        print("[ERROR] OpenSSL executable not found.")
+        return False
+
+    except subprocess.TimeoutExpired:
+        print("[ERROR] OpenSSL verification timed out.")
+        return False
+
+    except OSError as error:
+        print(f"[ERROR] Unable to execute OpenSSL: {error}")
+        return False
 
     if result.returncode == 0:
         print("[SIGNATURE OK] Baseline signature verified.")
@@ -33,6 +52,7 @@ def verify_baseline_signature():
 
     print("[SIGNATURE INVALID] Baseline verification failed.")
     return False
+
 
 def check_integrity():
     print("\n====================================")
@@ -47,9 +67,20 @@ def check_integrity():
         print("[ABORT] Integrity check cancelled.")
         return
 
-    baseline = json.loads(
-        BASELINE_FILE.read_text(encoding="utf-8")
-    )
+    try:
+        baseline = json.loads(
+            BASELINE_FILE.read_text(encoding="utf-8")
+        )
+
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        print(f"[ERROR] Unable to read baseline JSON: {error}")
+        print("[ABORT] Integrity check cancelled.")
+        return
+
+    if not isinstance(baseline, dict):
+        print("[ERROR] Invalid baseline format. Expected a JSON object.")
+        print("[ABORT] Integrity check cancelled.")
+        return
 
     passed = 0
     failed = 0
@@ -62,15 +93,28 @@ def check_integrity():
             failed += 1
             continue
 
-        current_hash = calculate_hash(filepath)
+        try:
+            current_hash = calculate_hash(filepath)
+
+        except OSError as error:
+            print(f"[ERROR] Unable to read {filename}: {error}")
+            failed += 1
+            continue
+
         original_hash = baseline.get(filename)
 
         if original_hash is None:
             print(f"[NO BASELINE] {filename}")
             failed += 1
+
+        elif not isinstance(original_hash, str):
+            print(f"[INVALID BASELINE] {filename}")
+            failed += 1
+
         elif current_hash == original_hash:
             print(f"[INTEGRITY OK] {filename}")
             passed += 1
+
         else:
             print(f"[MODIFIED] {filename}")
             failed += 1
