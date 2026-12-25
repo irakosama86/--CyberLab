@@ -30,16 +30,24 @@ def run_audit():
     for filename in REQUIRED_FILES:
         filepath = BASE / filename
 
-        if filepath.is_file():
-            file_hash = calculate_hash(filepath)
-
-            print(f"[OK]      {filename}")
-            print(f"          SHA256: {file_hash}")
-
-            passed += 1
-        else:
+        if not filepath.is_file():
             print(f"[MISSING] {filename}")
             failed += 1
+            continue
+
+        try:
+            file_hash = calculate_hash(filepath)
+
+        except OSError as error:
+            print(f"[ERROR]   {filename}")
+            print(f"          Unable to read file: {error}")
+            failed += 1
+            continue
+
+        print(f"[OK]      {filename}")
+        print(f"          SHA256: {file_hash}")
+
+        passed += 1
 
     print("\n====================================")
     print("AUDIT SUMMARY")
