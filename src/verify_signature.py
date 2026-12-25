@@ -1,15 +1,18 @@
 import subprocess
+from pathlib import Path
 
-BASE = "../tests/"
-PUBLIC_KEY = "../keys/public.pem"
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+TEST_DIR = BASE_DIR / "tests"
+PUBLIC_KEY = BASE_DIR / "keys" / "public.pem"
 
 def verify(filename, signature):
     result = subprocess.run(
         [
             "openssl", "dgst", "-sha256",
-            "-verify", PUBLIC_KEY,
-            "-signature", signature,
-            filename
+            "-verify", str(PUBLIC_KEY),
+            "-signature", str(signature),
+            str(filename)
         ],
         capture_output=True,
         text=True
@@ -20,11 +23,11 @@ def verify(filename, signature):
 print("=== CYBERLAB SIGNATURE CHECK ===")
 
 verify(
-    BASE + "license.json",
-    BASE + "license.sig"
+    TEST_DIR / "license.json",
+    TEST_DIR / "license.sig"
 )
 
 verify(
-    BASE + "license-tampered.json",
-    BASE + "license.sig"
+    TEST_DIR / "license-tampered.json",
+    TEST_DIR / "license.sig"
 )
